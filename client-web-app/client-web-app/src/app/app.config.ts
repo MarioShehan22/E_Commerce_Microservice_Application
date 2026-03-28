@@ -1,0 +1,14 @@
+import { ApplicationConfig } from '@angular/core';
+import {provideRouter, withComponentInputBinding} from '@angular/router';
+
+import { routes } from './app.routes';
+import { provideClientHydration } from '@angular/platform-browser';
+import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
+import {HttpClient, provideHttpClient, withFetch, withInterceptors} from "@angular/common/http";
+import {httpManagerInterceptor} from "./modules/utility/interceptor/http-manager.interceptor";
+
+export const appConfig: ApplicationConfig = {
+  providers: [provideRouter(routes, withComponentInputBinding()), provideClientHydration(), provideHttpClient(withInterceptors([
+    httpManagerInterceptor
+  ])), provideAnimationsAsync()]
+};

@@ -1,0 +1,33 @@
+{
+  "name": "utility-service-api",
+  "version": "1.0.0",
+  "description": "Utility Microservice API (Node.js + Express + MongoDB)",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js",
+    "build": "echo \"No build step required\"",
+    "test": "echo \"No tests yet\""
+  },
+  "keywords": [
+    "microservice",
+    "express",
+    "mongodb",
+    "eureka",
+    "nodejs"
+  ],
+  "author": "Shehan Silva",
+  "license": "ISC",
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "body-parser": "2.2.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.1",
+    "eureka-js-client": "^4.5.0",
+    "express": "5.0.0",
+    "mongoose": "8.9.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.3"
+  }
+}

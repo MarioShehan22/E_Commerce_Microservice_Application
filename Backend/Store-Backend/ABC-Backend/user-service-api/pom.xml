@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+                             http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- ✅ FIX 1: Link to your root parent -->
+    <parent>
+        <groupId>org.abcBackend</groupId>
+        <artifactId>ABC-Backend</artifactId>
+        <version>1.0-SNAPSHOT</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+
+    <artifactId>user-service-api</artifactId>
+
+    <!-- ✅ FIX 2: Remove <properties> — inherited from parent -->
+    <!-- ✅ FIX 3: Remove <dependencyManagement> — inherited from parent -->
+
+    <!-- Only service-specific dependencies go here -->
+    <dependencies>
+
+        <!-- Spring Boot Starter Web -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+            <!-- No version needed — inherited from parent -->
+        </dependency>
+
+        <!-- Spring Boot Starter Data JPA -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-jpa</artifactId>
+            <!-- No version needed — inherited from parent -->
+        </dependency>
+
+        <!-- Spring Cloud Eureka Client -->
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-netflix-eureka-client</artifactId>
+            <!-- No version needed — managed by Spring Cloud BOM in parent -->
+        </dependency>
+
+        <!-- MySQL Connector -->
+        <dependency>
+            <groupId>com.mysql</groupId>
+            <artifactId>mysql-connector-j</artifactId>
+            <scope>runtime</scope>
+            <!-- No version needed — inherited from parent -->
+        </dependency>
+
+        <!-- ✅ Lombok, DevTools, Test already in parent — no need to redeclare -->
+        <!-- But keeping them here is also fine if you want to be explicit -->
+
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <!-- No version or config needed — inherited from parent pluginManagement -->
+            </plugin>
+        </plugins>
+    </build>
+
+</project>

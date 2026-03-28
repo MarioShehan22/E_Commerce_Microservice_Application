@@ -1,0 +1,33 @@
+<mat-card class="product-card">
+  <mat-card-header>
+    <mat-card-title>{{ product.name }}</mat-card-title>
+    <mat-card-subtitle>
+      <span class="discount" *ngIf="product.discount">{{ product.discount }}% OFF</span>
+    </mat-card-subtitle>
+  </mat-card-header>
+
+  <div class="image-wrapper">
+    <img mat-card-image [src]="product.image" alt="{{ product.name }}" />
+  </div>
+
+  <mat-card-content>
+    <div class="price-container">
+      <span class="current-price">${{ product.price }}</span>
+      <span class="old-price" *ngIf="product.discount">${{ calculateOriginalPrice(product.price, product.discount) }}</span>
+    </div>
+
+    <div class="rating-container">
+      <mat-icon *ngFor="let star of [1,2,3,4,5]" color="warn">
+        {{ star <= product.rating ? 'star' : 'star_border' }}
+      </mat-icon>
+      <span class="rating-value">{{ product.rating.toFixed(1) }}</span>
+    </div>
+  </mat-card-content>
+
+  <mat-card-actions>
+    <button mat-raised-button color="primary" class="add-to-cart-btn">
+      <mat-icon>shopping_cart</mat-icon>
+      Add to Cart
+    </button>
+  </mat-card-actions>
+</mat-card>

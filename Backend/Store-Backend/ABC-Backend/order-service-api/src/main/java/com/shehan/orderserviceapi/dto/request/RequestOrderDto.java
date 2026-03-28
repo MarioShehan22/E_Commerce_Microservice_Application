@@ -1,19 +1,23 @@
 package com.shehan.orderserviceapi.dto.request;
 
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import com.shehan.orderserviceapi.dto.response.OrderItemResponseDto;
+import lombok.*;
 
 import java.util.Date;
+import java.util.List;
 
 @Getter
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
+@Builder
 public class RequestOrderDto {
-    private double amount;
+
     private Date date;
-    private long userId;
-    private long productId;
+
+    // ✅ List of products in this order
+    private List<OrderItemResponseDto> orderItems;
+
+    // ✅ userId set from token — NOT from request body
+    // ✅ totalAmount calculated in service — NOT from request body
 }

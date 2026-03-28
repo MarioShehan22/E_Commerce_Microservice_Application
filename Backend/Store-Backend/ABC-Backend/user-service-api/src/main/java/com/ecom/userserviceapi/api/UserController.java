@@ -1,5 +1,6 @@
 package com.ecom.userserviceapi.api;
 
+import com.ecom.userserviceapi.dto.request.RequestLoginDto;
 import com.ecom.userserviceapi.dto.request.RequestUserDto;
 import com.ecom.userserviceapi.service.UserService;
 import com.ecom.userserviceapi.util.StandardResponseDto;
@@ -8,8 +9,10 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Map;
+
 @RestController
-@RequestMapping("api/v1/users")
+@RequestMapping("/api/v1/users")
 @CrossOrigin
 public class UserController {
 
@@ -20,55 +23,66 @@ public class UserController {
         this.userService = userService;
     }
 
-    @GetMapping("/token")
-    public ResponseEntity<StandardResponseDto> getToken() {
-        return new ResponseEntity<>(
-                new StandardResponseDto("token",201,"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c"),
-                HttpStatus.OK
-        );
-    }
-
-    @PostMapping
+    // -------------------- CREATE USER --------------------
+    @PostMapping("/create")
     public ResponseEntity<StandardResponseDto> createUser(@RequestBody RequestUserDto dto) {
         userService.createUser(dto);
         return new ResponseEntity<>(
-                new StandardResponseDto(dto.getFullName()+ " was Saved!",201,null),
+                new StandardResponseDto(dto.getEmail() + " was saved!", 201, null),
                 HttpStatus.CREATED
         );
     }
 
+    // -------------------- LOGIN USER --------------------
+    @PostMapping("/login")
+    public ResponseEntity<StandardResponseDto> loginUser(
+            @RequestBody RequestLoginDto loginRequest
+    ) {
+        Map<String, Object> tokenResponse = userService.login(loginRequest.getEmail(), loginRequest.getPassword());
+        return new ResponseEntity<>(
+                new StandardResponseDto("Login successful", 200, tokenResponse),
+                HttpStatus.OK
+        );
+    }
+
+    // -------------------- GET USER --------------------
+    @GetMapping("/{userId}")
+    public ResponseEntity<StandardResponseDto> findUser(@PathVariable String userId) {
+        return new ResponseEntity<>(
+                new StandardResponseDto("User data", 200, userService.findUser(userId)),
+                HttpStatus.OK
+        );
+    }
+
+    // -------------------- UPDATE USER --------------------
     @PutMapping("/{userId}")
     public ResponseEntity<StandardResponseDto> updateUser(@RequestBody RequestUserDto dto, @PathVariable String userId) {
         userService.updateUser(dto, userId);
         return new ResponseEntity<>(
-                new StandardResponseDto(dto.getFullName() + " was updated!",201,null),
+                new StandardResponseDto(dto.getEmail() + " was updated!", 201, null),
                 HttpStatus.CREATED
         );
     }
 
-    @GetMapping("/{userId}")
-    public ResponseEntity<StandardResponseDto> findUser(@PathVariable String userId) {
-        return new ResponseEntity<>(
-                new StandardResponseDto("User data",200,userService.findUser(userId)),
-                HttpStatus.OK
-        );
-    }
-
+    // -------------------- DELETE USER --------------------
     @DeleteMapping("/{userId}")
     public ResponseEntity<StandardResponseDto> deleteUser(@PathVariable String userId) {
         userService.deleteUser(userId);
         return new ResponseEntity<>(
-                new StandardResponseDto( userId + " was Deleted!",204,null),
+                new StandardResponseDto(userId + " was deleted!", 204, null),
                 HttpStatus.NO_CONTENT
         );
     }
 
+    // -------------------- LIST USERS WITH PAGINATION --------------------
     @GetMapping(value = "/list", params = {"page", "size", "searchText"})
     public ResponseEntity<StandardResponseDto> findAllUsers(
-            @RequestParam int page, @RequestParam int size, @RequestParam String searchText
+            @RequestParam int page,
+            @RequestParam int size,
+            @RequestParam String searchText
     ) {
         return new ResponseEntity<>(
-                new StandardResponseDto( "All User Data",200,userService.findAllUsers(page, size, searchText)),
+                new StandardResponseDto("All user data", 200, userService.findAllUsers(page, size, searchText)),
                 HttpStatus.OK
         );
     }

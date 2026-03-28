@@ -9,7 +9,8 @@ import lombok.*;
 @ToString
 public class ResponseUserDto {
     private String userId;
-    private String fullName;
+    private String firstName;
+    private String lastName;
     private String email;
     private String avatarUrl;
     private boolean status;

@@ -1,9 +1,15 @@
 package com.shehan.orderserviceapi.repo;
 
 import com.shehan.orderserviceapi.entity.Orders;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
+import org.springframework.stereotype.Repository;
+import java.util.List;
 
-@EnableJpaRepositories
-public interface OrderRepo extends JpaRepository<Orders,Long> {
+@Repository
+public interface OrderRepo extends JpaRepository<Orders, Long> {
+    Page<Orders> findByUserId(String userId, Pageable pageable);
+    //List<Orders> findByProductId(Long productId);
+    List<Orders> findByUserId(String userId);
 }

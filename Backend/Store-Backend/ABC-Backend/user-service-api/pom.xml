@@ -50,8 +50,24 @@
             <!-- No version needed — inherited from parent -->
         </dependency>
 
-        <!-- ✅ Lombok, DevTools, Test already in parent — no need to redeclare -->
-        <!-- But keeping them here is also fine if you want to be explicit -->
+        <!-- Spring Security -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-security</artifactId>
+        </dependency>
+
+        <!-- OAuth2 Resource Server (for JWT support) -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-oauth2-resource-server</artifactId>
+        </dependency>
+
+        <!-- Keycloak Admin Client -->
+        <dependency>
+            <groupId>org.keycloak</groupId>
+            <artifactId>keycloak-admin-client</artifactId>
+            <version>24.0.1</version>
+        </dependency>
 
     </dependencies>
 

@@ -46,7 +46,10 @@
             <artifactId>jackson-dataformat-xml</artifactId>
         </dependency>
 
-        <!-- DevTools, Test, Lombok already in parent — no need to redeclare -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-security</artifactId>
+        </dependency>
 
     </dependencies>
 

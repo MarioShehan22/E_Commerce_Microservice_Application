@@ -9,6 +9,7 @@ import lombok.*;
 @Setter
 @ToString
 @Entity
+@Builder
 @Table(name = "user")
 public class User {
     @Id
@@ -19,8 +20,11 @@ public class User {
     @Column(name = "user_id",length = 16,unique = true)
     private String userId;
 
-    @Column(name = "full_name", length = 100, nullable = false)
-    private String fullName;
+    @Column(name = "first_name", length = 100, nullable = false)
+    private String firstName;
+
+    @Column(name = "last_name", length = 100, nullable = false)
+    private String lastName;
 
     @Column(unique = true)
     private String email;

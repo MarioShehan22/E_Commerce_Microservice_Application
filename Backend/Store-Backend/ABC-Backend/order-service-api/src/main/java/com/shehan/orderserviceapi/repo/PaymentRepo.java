@@ -2,8 +2,12 @@ package com.shehan.orderserviceapi.repo;
 
 import com.shehan.orderserviceapi.entity.Payment;
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
+import org.springframework.stereotype.Repository;
 
-@EnableJpaRepositories
+import java.util.Optional;
+
+@Repository
 public interface PaymentRepo extends JpaRepository<Payment, Long> {
+    Optional<Payment> findByOrders_OrderId(Long orderId);
+    Optional<Payment> findByTransactionId(String transactionId); // ✅ for webhooks
 }

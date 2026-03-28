@@ -7,8 +7,10 @@ import lombok.*;
 @Getter
 @Setter
 @ToString
+@Builder
 public class RequestUserDto {
-    private String fullName;
+    private String firstName;
+    private String lastName;
     private String email;
     private String avatarUrl;
     private String password;

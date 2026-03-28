@@ -85,12 +85,12 @@ const eurekaClient = new Eureka({
         },
     },
     eureka: {
-        host: '127.0.0.1',
+        host: 'user:1234@localhost',
         port: 8761,
         servicePath: '/eureka/apps/',
-        maxRetries: 10,                                   // ✅ retry if Eureka not ready
-        requestRetryDelay: 2000,                          // ✅ 2s between retries
-    },
+        maxRetries: 10,
+        requestRetryDelay: 2000,
+    }
 });
 
 // Start Server

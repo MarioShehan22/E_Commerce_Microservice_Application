@@ -1,38 +1,26 @@
-.main-outer{
-  width: 100%;
-  padding: 50px 15px;
-}
-.header-text{
-  color: rgb(211, 84, 0);
-}
-.chart-outer{
-  width: 100%;
-}
-.customers-data-wrapper{
-  width: 100%;
-}
-.search-outer{
-  width: inherit;
-  display: flex;
-  justify-content: flex-end;
-  input{
-    width: 500px;
+.main-outer {
+  padding: 20px;
+
+  .search-outer input {
+    width: 100%;
+    max-width: 400px;
   }
-}
-table{
-  tbody{
-    tr{
-      height: 40px;
-      td{
-        img{
-          width: 35px;
-          height: 35px;
-          border-radius: 100%;
-        }
-      }
-    }
+
+  .badge-active {
+    background: #d4edda;
+    color: #155724;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
   }
-}
-#chart{
-  max-width: 100%;
+
+  .badge-inactive {
+    background: #f8d7da;
+    color: #721c24;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+  }
 }

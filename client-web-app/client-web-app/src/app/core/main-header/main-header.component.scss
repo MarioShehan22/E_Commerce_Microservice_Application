@@ -1,0 +1,112 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #1a1a18;
+  color: white;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px;
+  gap: 20px;
+}
+
+/* LOGO */
+.logo img {
+  height: 42px;
+  cursor: pointer;
+}
+
+/* SEARCH BAR */
+.search-bar {
+  flex: 1;
+  max-width: 500px;
+  display: flex;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+
+  input {
+    flex: 1;
+    border: none;
+    padding: 10px;
+    outline: none;
+  }
+
+  button {
+    background: orange;
+    border: none;
+    padding: 0 15px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+  }
+
+  mat-icon {
+    color: black;
+  }
+}
+
+/* NAV LINKS */
+.nav-links {
+  display: flex;
+  gap: 16px;
+
+  a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.2s;
+
+    &:hover {
+      color: orange;
+    }
+  }
+}
+
+/* ACTIONS */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* CART */
+.cart {
+  position: relative;
+  cursor: pointer;
+
+  mat-icon {
+    font-size: 28px;
+  }
+
+  .badge {
+    position: absolute;
+    top: -6px;
+    right: -8px;
+    background: red;
+    color: white;
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 50%;
+  }
+}
+
+/* LOGIN BUTTON */
+.login-btn {
+  background: orange;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.2s;
+
+  &:hover {
+    background: #ffb84d;
+  }
+}

@@ -1,80 +1,149 @@
-import {Component, Inject, OnInit} from '@angular/core';
-import {ProductViewCardComponent} from "../../../share/cards/product-view-card/product-view-card.component";
-import {RouterLink} from "@angular/router";
-import {ProductsService} from "../../../modules/utility/services/products/products.service";
-import {NgForOf} from "@angular/common";
+import { Component, OnInit } from '@angular/core';
+import { ProductViewCardComponent } from '../../../share/cards/product-view-card/product-view-card.component';
+import { ProductsService } from '../../../modules/utility/services/products/products.service';
+import { NgForOf, NgIf } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Product } from '../../../modules/models/product';
 
 @Component({
   selector: 'app-product-page',
   standalone: true,
   imports: [
     ProductViewCardComponent,
-    RouterLink,
-    NgForOf
+    NgForOf,
+    NgIf,
+    FormsModule   // ✅ REQUIRED for ngModel
   ],
   templateUrl: './product-page.component.html',
-  styleUrl: './product-page.component.scss'
+  styleUrls: ['./product-page.component.scss']
 })
 export class ProductPageComponent implements OnInit {
-  page: any = 0;
-  size: any = 10;
-  searchText = '';// debounce ->https://blog.bitsrc.io/3-ways-to-debounce-http-requests-in-angular-c407eb165ada
 
-  //s=Inject(ProductsService);
+  page = 0;
+  size = 10;
+  searchText = '';
 
-  constructor(private productService: ProductsService) {
-  }
+  products: Product[] = [];
+  filteredProducts: Product[] = [];
+  categories: any[] = [];
+  loading = true;
+
+  // Filters
+  selectedCategory = 'all';
+  priceMin: number | null = null;
+  priceMax: number | null = null;
+  inStockOnly = false;
+  searchQuery = '';
+  sortBy = 'default';
+  viewMode: 'grid' | 'list' = 'grid';
+
+  constructor(private productService: ProductsService) {}
 
   ngOnInit(): void {
-    this.loadAllProducts(this.page, this.size, this.searchText);
+    this.loadAllProducts();
   }
 
-  private loadAllProducts(page: any, size: any, searchText: string) {
-    this.productService.loadProducts(page, size, searchText).subscribe(response => {
-      console.log(response);
-    })
+  loadAllProducts() {
+    this.productService.loadProducts(this.page, this.size, this.searchText).subscribe({
+      next: (response) => {
+        this.products = response?.dataList || [];
+
+        // ✅ Extract unique categories
+        const seen = new Set();
+        this.categories = this.products
+          .map((p: any) => p.productCategory)
+          .filter((cat: any) => cat && !seen.has(cat._id) && seen.add(cat._id));
+
+        this.applyFilters();
+        this.loading = false;
+      },
+      error: (err) => {
+        console.error(err);
+        this.products = [];
+        this.filteredProducts = [];
+        this.loading = false;
+      }
+    });
   }
 
-  products = [
-    {
-      id: 1,
-      name: 'Nike Air MX Super 2500 - Red',
-      price: 449,
-      image: 'https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60',
-      discount: 39,
-      rating: 5
-    },
-    {
-      id: 2,
-      name: 'Adidas Ultra Boost 2023 - White',
-      price: 399,
-      image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRFZZtw5IrAqYd01BuAe-eA5L3Xn1xgPffZCw&s',
-      discount: 20,
-      rating: 4
-    },
-    {
-      id: 3,
-      name: 'Puma RS-X Core - Blue',
-      price: 299,
-      image: 'https://rukminim2.flixcart.com/image/850/1000/xif0q/shoe/a/n/f/-original-imahfpu3gxhg5yrf.jpeg?q=90&crop=false',
-      discount: 15,
-      rating: 3
-    },
-    {
-      id: 4,
-      name: 'Reebok Classic Leather - Black',
-      price: 349,
-      image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQtmUtO_a1KyT859B44lpFGwPUJlBSGHNo8rg&s',
-      discount: 25,
-      rating: 4
-    },
-    {
-      id: 5,
-      name: 'New Balance 990v5 - Grey',
-      price: 499,
-      image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_nPvjjk5YqTtCsSiB_Mf6Gb2Klqhv6-lTFg&s',
-      discount: 30,
-      rating: 5
+  // Category
+  setCategory(id: string) {
+    this.selectedCategory = id;
+    this.applyFilters();
+  }
+
+  getCategoryName(id: string): string {
+    return this.categories.find(c => c._id === id)?.name || id;
+  }
+
+  // ✅ MAIN FILTER LOGIC
+  applyFilters() {
+    let result = [...this.products];
+
+    // // Category
+    // if (this.selectedCategory !== 'all') {
+    //   result = result.filter(p => p.productCategory?._id === this.selectedCategory);
+    // }
+
+    // Stock
+    if (this.inStockOnly) {
+      result = result.filter(p => p.qty > 0);
     }
-  ];
+
+    // Price (FIXED null issue)
+    if (this.priceMin != null) {
+      result = result.filter(p => p.unitprice >= this.priceMin!);
+    }
+
+    if (this.priceMax != null) {
+      result = result.filter(p => p.unitprice <= this.priceMax!);
+    }
+
+    // Search
+    if (this.searchQuery.trim()) {
+      const q = this.searchQuery.toLowerCase();
+      result = result.filter(p =>
+        p.description?.toLowerCase().includes(q)
+      );
+    }
+
+    // Sorting
+    switch (this.sortBy) {
+      case 'price-asc':
+        result.sort((a, b) => a.unitprice - b.unitprice);
+        break;
+
+      case 'price-desc':
+        result.sort((a, b) => b.unitprice - a.unitprice);
+        break;
+
+      case 'name-asc':
+        result.sort((a, b) => a.description.localeCompare(b.description));
+        break;
+
+      case 'qty-desc':
+        result.sort((a, b) => b.qty - a.qty);
+        break;
+
+      case 'newest':
+        result.sort((a, b) =>
+          new Date((b as any).createdAt || 0).getTime() -
+          new Date((a as any).createdAt || 0).getTime()
+        );
+        break;
+    }
+
+    this.filteredProducts = result;
+  }
+
+  clearFilters() {
+    this.selectedCategory = 'all';
+    this.priceMin = null;
+    this.priceMax = null;
+    this.inStockOnly = false;
+    this.searchQuery = '';
+    this.sortBy = 'default';
+
+    this.applyFilters();
+  }
 }

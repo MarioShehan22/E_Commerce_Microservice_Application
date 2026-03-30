@@ -1,8 +1,138 @@
-<div class="products-grid">
-  <app-product-view-card
-    *ngFor="let product of products"
-    [product]="product">
-  </app-product-view-card>
+<!-- TOOLBAR -->
+<div class="page-header">
+  <div>
+    <div class="result-count">{{ filteredProducts.length }} products</div>
+    <h1>All Products</h1>
+  </div>
 </div>
 
+<div class="products-page">
 
+  <!-- SIDEBAR -->
+  <aside class="filter-sidebar">
+    <div class="sidebar-title">
+      Filters
+      <button class="clear-btn" (click)="clearFilters()">Clear all</button>
+    </div>
+
+    <!-- CATEGORY -->
+    <div class="filter-group">
+      <div class="filter-label">Category</div>
+      <div class="chip-group">
+        <div class="chip" [class.active]="selectedCategory === 'all'"
+             (click)="setCategory('all')">
+          <div class="chip-dot"></div> All
+        </div>
+        <div class="chip"
+             *ngFor="let cat of categories"
+             [class.active]="selectedCategory === cat._id"
+             (click)="setCategory(cat._id)">
+          <div class="chip-dot"></div> {{ cat.name }}
+        </div>
+      </div>
+    </div>
+
+    <!-- PRICE RANGE -->
+    <div class="filter-group">
+      <div class="filter-label">Price Range ($)</div>
+      <div class="price-range-inputs">
+        <input class="price-input" type="number" placeholder="Min"
+               [(ngModel)]="priceMin" (ngModelChange)="applyFilters()">
+        <span class="price-sep">—</span>
+        <input class="price-input" type="number" placeholder="Max"
+               [(ngModel)]="priceMax" (ngModelChange)="applyFilters()">
+      </div>
+    </div>
+
+    <!-- SORT -->
+    <div class="filter-group">
+      <div class="filter-label">Sort By</div>
+      <select class="sort-select" [(ngModel)]="sortBy" (ngModelChange)="applyFilters()">
+        <option value="default">Default</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="name-asc">Name: A–Z</option>
+        <option value="qty-desc">Most in Stock</option>
+        <option value="newest">Newest First</option>
+      </select>
+    </div>
+
+    <!-- STOCK TOGGLE -->
+    <div class="filter-group">
+      <div class="filter-label">Availability</div>
+      <div class="toggle-row">
+        <span class="toggle-text">In stock only</span>
+        <div class="toggle" [class.on]="inStockOnly"
+             (click)="inStockOnly = !inStockOnly; applyFilters()"></div>
+      </div>
+    </div>
+
+    <button class="apply-btn" (click)="applyFilters()">Apply Filters</button>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="products-main">
+
+    <!-- TOOLBAR -->
+    <div class="toolbar">
+      <div class="search-box">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+          <circle cx="6" cy="6" r="4.5" stroke="#aaa" stroke-width="1.2"/>
+          <line x1="9.5" y1="9.5" x2="13" y2="13" stroke="#aaa" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+        <input type="text" placeholder="Search products..."
+               [(ngModel)]="searchQuery" (ngModelChange)="applyFilters()">
+      </div>
+      <div class="view-toggle">
+        <button class="view-btn" [class.active]="viewMode === 'grid'"
+                (click)="viewMode = 'grid'">
+          <!-- grid icon SVG -->
+        </button>
+        <button class="view-btn" [class.active]="viewMode === 'list'"
+                (click)="viewMode = 'list'">
+          <!-- list icon SVG -->
+        </button>
+      </div>
+    </div>
+
+    <!-- ACTIVE FILTER TAGS -->
+    <div class="active-filters">
+      <div class="filter-tag" *ngIf="selectedCategory !== 'all'">
+        {{ getCategoryName(selectedCategory) }}
+        <span (click)="setCategory('all')">×</span>
+      </div>
+      <div class="filter-tag" *ngIf="searchQuery">
+        "{{ searchQuery }}"
+        <span (click)="searchQuery = ''; applyFilters()">×</span>
+      </div>
+      <div class="filter-tag" *ngIf="priceMin || priceMax">
+        ${{ priceMin || 0 }} – {{ priceMax ? '$' + priceMax : '+' }}
+        <span (click)="priceMin = null; priceMax = null; applyFilters()">×</span>
+      </div>
+      <div class="filter-tag" *ngIf="inStockOnly">
+        In stock
+        <span (click)="inStockOnly = false; applyFilters()">×</span>
+      </div>
+    </div>
+
+    <!-- LOADING -->
+    <div *ngIf="loading" class="state-msg">Loading products...</div>
+
+    <!-- EMPTY -->
+    <div *ngIf="!loading && filteredProducts.length === 0" class="state-msg">
+      <div class="big">∅</div>
+      No products match your filters.
+    </div>
+
+    <!-- GRID -->
+    <div *ngIf="!loading && filteredProducts.length > 0"
+         class="products-grid"
+         [class.list-view]="viewMode === 'list'">
+      <app-product-view-card
+        *ngFor="let product of filteredProducts"
+        [product]="product">
+      </app-product-view-card>
+    </div>
+
+  </main>
+</div>

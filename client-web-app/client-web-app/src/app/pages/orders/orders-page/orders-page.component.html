@@ -1,56 +1,69 @@
 <div class="outer">
   <div class="container">
+
+    <!-- SEARCH -->
     <div class="row">
       <div class="col-12">
-        <form action="" class="form col-12">
-          <div class="form-group">
-            <input type="text" name="" id="" class="form-control" placeholder="search here">
-          </div>
-        </form>
+        <input type="text" class="form-control" placeholder="Search orders...">
         <br>
         <hr>
       </div>
-      <div class="col-12">
+
+      <!-- LOADING -->
+      <div *ngIf="loading" class="text-center">
+        Loading orders...
+      </div>
+
+      <!-- TABLE -->
+      <div class="col-12" *ngIf="!loading && orders.length > 0">
         <table class="table table-hover">
           <thead>
           <tr>
             <th>#Order Id</th>
             <th>Date</th>
             <th>Total Cost</th>
-            <th>Deliver Date (Estimate)</th>
-            <th>Show Details</th>
-            <th>Track Order</th>
+            <th>Deliver Date</th>
+            <th>Details</th>
+            <th>Action</th>
           </tr>
           </thead>
+
           <tbody>
-          <tr>
-            <td>#123</td>
-            <td>2022-10-12</td>
-            <td>2500 LKR</td>
-            <td>2022-10-15</td>
+          <tr *ngFor="let order of orders">
+            <td>#{{ order.id }}</td>
+
+            <td>{{ order.date | date:'yyyy-MM-dd' }}</td>
+
             <td>
-              <button type="button" class="btn btn-outline-primary btn-sm">Show</button>
+              {{ order.totalAmount | currency:'LKR':'symbol':'1.2-2' }}
             </td>
+
             <td>
-              <button type="button" class="btn btn-outline-dark btn-sm">Track Now</button>
+              {{ order.deliveryDate | date:'yyyy-MM-dd' }}
             </td>
-          </tr>
-          <tr>
-            <td>#123</td>
-            <td>2022-10-12</td>
-            <td>2500 LKR</td>
-            <td>2022-10-15</td>
+
             <td>
-              <button type="button" class="btn btn-outline-primary btn-sm">Show</button>
+              <button class="btn btn-outline-primary btn-sm">
+                Show
+              </button>
             </td>
+
             <td>
-              <button type="button" class="btn btn-outline-dark btn-sm">Track Now</button>
+              <button class="btn btn-outline-danger btn-sm"
+                      (click)="deleteOrder(order.id)">
+                Delete
+              </button>
             </td>
           </tr>
           </tbody>
         </table>
       </div>
+
+      <!-- EMPTY -->
+      <div *ngIf="!loading && orders.length === 0" class="text-center">
+        No orders found.
+      </div>
+
     </div>
   </div>
-
 </div>

@@ -7,17 +7,17 @@ import {Observable} from "rxjs";
   providedIn: 'root'
 })
 export class CategoryService{
-  productUrl = environment.productUrl;
+  baseUrl = environment.baseUrl;
   constructor(private http:HttpClient) { }
 
   public saveCategory(category:any):Observable<any>{
-    return this.http.post(this.productUrl+'categories/create',{
+    return this.http.post(this.baseUrl+'categories/create',{
       category:category
     })
   }
 
   public loadData(page:any,size:any):Observable<any>{
-    return this.http.get(this.productUrl+'categories/find-all?page='+page+'&size='+size)
+    return this.http.get(this.baseUrl+'categories/find-all?page='+page+'&size='+size)
   }
 
 }

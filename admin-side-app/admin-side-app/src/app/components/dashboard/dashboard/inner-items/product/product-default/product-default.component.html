@@ -1,36 +1,62 @@
 <div class="main-outer">
-  <h3 class="header-text">Product Details</h3>
+
+  <div class="header-wrapper">
+    <h3 class="header-text">Product Management</h3>
+    <button mat-raised-button color="primary" (click)="openCreateModal()">
+      + Add Product
+    </button>
+  </div>
+
   <hr>
+
   <div class="customers-data-wrapper">
     <table class="table table-hover">
       <thead>
       <tr>
-        <th>#id</th>
+        <th>#ID</th>
         <th>Description</th>
         <th>Qty</th>
         <th>Unit Price</th>
-        <th>Discount</th>
+        <th>Actions</th>
       </tr>
       </thead>
       <tbody>
       <tr *ngFor="let temp of dataArray">
-        <td>{{temp?._id}}</td>
-        <td>{{temp?.description}}</td>
-        <td>{{temp?.qty}}</td>
-        <td>{{temp?.unitprice}}</td>
-        <td><button type="button" mat-raised-button>Set Discount</button></td>
+        <td>{{ temp?._id }}</td>
+        <td>{{ temp?.description }}</td>
+        <td>{{ temp?.qty }}</td>
+        <td>$ {{ temp?.unitprice }}</td>
+        <td>
+          <button mat-raised-button color="accent"
+                  (click)="openDiscountModal(temp?._id)"
+                  style="margin-right: 8px">
+            Set Discount
+          </button>
+          <button mat-raised-button color="primary"
+                  (click)="openEditModal(temp)"
+                  style="margin-right: 8px">
+            Edit
+          </button>
+          <button mat-raised-button color="warn"
+                  (click)="deleteProduct(temp?._id)">
+            Delete
+          </button>
+        </td>
+      </tr>
+      <tr *ngIf="dataArray.length === 0">
+        <td colspan="5" class="text-center">No products found</td>
       </tr>
       </tbody>
     </table>
 
-    <mat-paginator [length]="count"
-                   [pageIndex]="page"
-                   [pageSize]="size"
-                   [pageSizeOptions]="[1, 10, 25, 100]"
-                   (page)="getServerData($event)"
-                   aria-label="Select page">
+    <mat-paginator
+      [length]="count"
+      [pageIndex]="page"
+      [pageSize]="size"
+      [pageSizeOptions]="[1, 10, 25, 100]"
+      (page)="getServerData($event)"
+      aria-label="Select page">
     </mat-paginator>
-
   </div>
 
 </div>

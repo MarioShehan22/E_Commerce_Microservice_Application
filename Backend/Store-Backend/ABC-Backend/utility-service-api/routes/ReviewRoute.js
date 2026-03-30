@@ -1,11 +1,14 @@
 const express = require('express');
+const router  = express.Router();
 const reviewController = require('../controller/ReviewController');
+const { authenticate } = require('../middleware/auth');
 
-const router = express.Router();
+// ✅ Anyone can read reviews
+router.get('/find-all',     reviewController.loadAllReviews);
 
-router.get('/find-all', reviewController.loadAllReviews);     // GET  /api/v1/reviews/find-all
-router.post('/save', reviewController.saveReview);            // POST /api/v1/reviews/save
-router.put('/update/:id', reviewController.updateReview);     // PUT  /api/v1/reviews/update/:id
-router.delete('/delete/:id', reviewController.deleteReview);  // DELETE /api/v1/reviews/delete/:id
+// ✅ Must be logged in to write reviews
+router.post('/save',        authenticate, reviewController.saveReview);
+router.put('/update/:id',   authenticate, reviewController.updateReview);
+router.delete('/delete/:id',authenticate, reviewController.deleteReview);
 
 module.exports = router;

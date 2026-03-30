@@ -4,20 +4,19 @@ const cartSchema = new mongoose.Schema(
     {
         date: {
             type: Date,
-            required: true,
             default: Date.now
         },
         qty: {
             type: Number,
-            required: true,
-            min: [1, 'Quantity must be at least 1']
-        },
-        user: {
-            type: Number,
-            required: true
+            default: 1
         },
         product: {
-            type: Number,
+            type: mongoose.Schema.Types.ObjectId, // ✅ Must be ObjectId
+            ref: 'Product',                        // ✅ Reference Product collection
+            required: true
+        },
+        user: {
+            type: String,
             required: true
         }
     },

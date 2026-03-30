@@ -101,9 +101,32 @@ const deleteProduct = async (request, response) => {
     }
 };
 
+const findProductById = async (request, response) => {
+    try {
+        const product = await ProductSchema.findById(request.params.id)
+            .populate('productCategory');
+
+        if (!product) {
+            return response.status(404).json({
+                message: 'Product not found'
+            });
+        }
+
+        return response.status(200).json(product);
+
+    } catch (e) {
+        console.log(e);
+        return response.status(500).json({
+            message: 'Internal server error',
+            error: e.message
+        });
+    }
+};
+
 module.exports = {
     saveProducts,
     findAllProducts,
     updateProduct,
-    deleteProduct
+    deleteProduct,
+    findProductById
 };

@@ -1,33 +1,58 @@
-import {Component, OnInit} from '@angular/core';
-import {Router, RouterLink} from "@angular/router";
-import {AuthService} from "../../../modules/utility/services/auth/auth.service";
-import {CookieManagerService} from "../../../modules/utility/services/cookies/cookie-manager.service";
+import { Component, OnInit } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
+import { AuthService } from '../../../modules/utility/services/auth/auth.service';
+import { CookieManagerService } from '../../../modules/utility/services/cookie/cookie-manager.service';
+import {FormsModule} from "@angular/forms";
+import {NgIf} from "@angular/common";
 
 @Component({
   selector: 'app-login-page',
   standalone: true,
-  imports: [
-    RouterLink
-  ],
+  imports: [RouterLink, FormsModule, NgIf],
   templateUrl: './login-page.component.html',
-  styleUrl: './login-page.component.scss'
+  styleUrls: ['./login-page.component.scss']
 })
-export class LoginPageComponent implements OnInit{
+export class LoginPageComponent implements OnInit {
+  email = '';
+  password = '';
+  loading = false;
+  error = '';
 
-  constructor(private authService: AuthService, private cookieService:CookieManagerService, private router:Router) {
-  }
+  constructor(
+    private authService: AuthService,
+    private cookieService: CookieManagerService,
+    private router: Router
+  ) {}
 
   ngOnInit(): void {
-       if (this.cookieService.isTokenExists()){
-         this.router.navigateByUrl('/');
-       }
+    if (this.cookieService.isTokenExists()) {
+      this.router.navigateByUrl('/home'); // redirect if already logged in
     }
-
-  login() {
-    this.authService.getToken().subscribe(response => {
-      this.cookieService.createToken(response.data);
-      this.router.navigateByUrl('/');
-    })
   }
 
+  login() {
+    if (!this.email || !this.password) {
+      this.error = 'Please enter email and password';
+      return;
+    }
+
+    this.loading = true;
+    this.error = '';
+
+    this.authService.login(this.email, this.password).subscribe({
+      next: (res: any) => {
+        // Store JWT
+        this.cookieService.createToken(res.data.access_token);
+
+        // Redirect to home
+        this.router.navigateByUrl('/home');
+        this.loading = false;
+      },
+      error: (err) => {
+        console.error(err);
+        this.error = err.error?.message || 'Login failed';
+        this.loading = false;
+      }
+    });
+  }
 }

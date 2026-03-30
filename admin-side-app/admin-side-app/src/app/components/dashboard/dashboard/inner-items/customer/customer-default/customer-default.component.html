@@ -1,7 +1,7 @@
 <div class="main-outer" *ngIf="controlsOn">
-  <h3 class="header-text">Customer management</h3>
+  <h3 class="header-text">Customer Management</h3>
 
-  <div class="chart-outer" id="chart" >
+  <div class="chart-outer">
     <apx-chart
       [series]="chartOptions.series!"
       [chart]="chartOptions.chart!"
@@ -10,51 +10,69 @@
       [grid]="chartOptions.grid!"
       [stroke]="chartOptions.stroke!"
       [title]="chartOptions.title!"
-      #chart
-    ></apx-chart>
+      #chart>
+    </apx-chart>
   </div>
 
   <hr>
 
   <div class="customers-data-wrapper">
     <form [formGroup]="mform">
-    <div class="search-outer">
-      <input type="search" formControlName="text" class="form-control" placeholder="Search here">
-    </div>
+      <div class="search-outer">
+        <input type="search" formControlName="text"
+               class="form-control"
+               placeholder="Search by name or email">
+      </div>
     </form>
     <br>
 
     <table class="table table-hover">
       <thead>
       <tr>
-        <th>#id</th>
+        <th>#ID</th>
         <th>Email</th>
         <th>Full Name</th>
         <th>Avatar</th>
         <th>Status</th>
+        <th>Actions</th>
       </tr>
       </thead>
       <tbody>
       <tr *ngFor="let temp of dataArray">
         <td>{{ temp?.userId }}</td>
         <td>{{ temp?.email }}</td>
-        <td>{{ temp?.fullName }}</td>
-        <td><img src="{{ temp?.avatarUrl }}" alt=""></td>
+        <td>{{ temp?.firstName }} {{ temp?.lastName }}</td>
         <td>
-          <button mat-raised-button>{{temp?.status?'Disable':'Enable'}}</button>
+          <img [src]="temp?.avatarUrl || 'assets/default-avatar.png'"
+               alt="avatar"
+               style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
         </td>
+        <td>
+            <span [class]="temp?.status ? 'badge-active' : 'badge-inactive'">
+              {{ temp?.status ? 'Active' : 'Inactive' }}
+            </span>
+        </td>
+        <td>
+          <button mat-raised-button
+                  [color]="temp?.status ? 'warn' : 'primary'"
+                  (click)="toggleStatus(temp)">
+            {{ temp?.status ? 'Disable' : 'Enable' }}
+          </button>
+        </td>
+      </tr>
+      <tr *ngIf="dataArray.length === 0">
+        <td colspan="6" class="text-center">No customers found</td>
       </tr>
       </tbody>
     </table>
 
-    <mat-paginator [length]="count"
-                   [pageIndex]="page"
-                   [pageSize]="size"
-                   [pageSizeOptions]="[1, 10, 25, 100]"
-                   (page)="getServerData($event)"
-                   aria-label="Select page">
+    <mat-paginator
+      [length]="count"
+      [pageIndex]="page"
+      [pageSize]="size"
+      [pageSizeOptions]="[1, 10, 25, 100]"
+      (page)="getServerData($event)"
+      aria-label="Select page">
     </mat-paginator>
-
   </div>
-
 </div>

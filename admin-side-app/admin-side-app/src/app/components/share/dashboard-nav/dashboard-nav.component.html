@@ -1,23 +1,88 @@
-<div class="outer">
-  <div class="nav" routerLink="/dashboard/home" routerLinkActive="active">
-    <mat-icon>home</mat-icon>
+<div class="nav-wrapper">
+
+  <!-- ✅ User Info -->
+  <div class="user-info">
+    <div class="avatar">👤</div>
+    <div class="user-details">
+      <span class="name">{{ userName }}</span>
+      <span class="role">{{ isAdmin ? 'Admin' : 'User' }}</span>
+    </div>
   </div>
-  <div class="nav" routerLink="/dashboard/customer" routerLinkActive="active">
-    <mat-icon>person</mat-icon>
-  </div>
-  <div class="nav" routerLink="/dashboard/cart" routerLinkActive="active">
-    <mat-icon>shopping_cart</mat-icon>
-  </div>
-  <div class="nav" routerLink="/dashboard/review" routerLinkActive="active">
-    <mat-icon>rate_review</mat-icon>
-  </div>
-  <div class="nav" routerLink="/dashboard/category" routerLinkActive="active">
-    <mat-icon>category</mat-icon>
-  </div>
-  <div class="nav" routerLink="/dashboard/product" routerLinkActive="active">
-    <mat-icon>inventory_2</mat-icon>
-  </div>
-  <div class="nav" routerLink="/dashboard/discount" routerLinkActive="active">
-    <mat-icon>local_fire_department</mat-icon>
-  </div>
+
+  <hr>
+
+  <!-- ✅ All Users -->
+  <nav class="nav-links">
+    <a routerLink="/dashboard/home"
+       routerLinkActive="active"
+       class="nav-item">
+      <span class="icon">🏠</span>
+      <span class="label">Home</span>
+    </a>
+
+    <a routerLink="/dashboard/cart"
+       routerLinkActive="active"
+       class="nav-item">
+      <span class="icon">🛒</span>
+      <span class="label">Cart</span>
+    </a>
+
+    <a routerLink="/dashboard/review"
+       routerLinkActive="active"
+       class="nav-item">
+      <span class="icon">⭐</span>
+      <span class="label">Reviews</span>
+    </a>
+
+    <!-- ✅ Admin Only -->
+    <ng-container *ngIf="isAdmin">
+      <hr>
+      <p class="nav-section-title">Admin</p>
+
+      <a routerLink="/dashboard/customer"
+         routerLinkActive="active"
+         class="nav-item">
+        <span class="icon">👥</span>
+        <span class="label">Customers</span>
+      </a>
+
+      <a routerLink="/dashboard/order"
+         routerLinkActive="active"
+         class="nav-item">
+        <span class="icon">🧾</span>
+        <span class="label">Orders</span>
+      </a>
+
+      <a routerLink="/dashboard/product"
+         routerLinkActive="active"
+         class="nav-item">
+        <span class="icon">📦</span>
+        <span class="label">Products</span>
+      </a>
+
+      <a routerLink="/dashboard/category"
+         routerLinkActive="active"
+         class="nav-item">
+        <span class="icon">🏷️</span>
+        <span class="label">Categories</span>
+      </a>
+
+      <a routerLink="/dashboard/discount"
+         routerLinkActive="active"
+         class="nav-item">
+        <span class="icon">🎁</span>
+        <span class="label">Discounts</span>
+      </a>
+    </ng-container>
+
+  </nav>
+
+  <hr>
+
+  <!-- ✅ Logout -->
+  <button class="logout-btn" (click)="logout()">
+    <span class="icon">🚪</span>
+    <span class="label">Logout</span>
+  </button>
+
 </div>

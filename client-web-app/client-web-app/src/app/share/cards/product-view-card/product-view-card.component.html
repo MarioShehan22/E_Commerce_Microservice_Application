@@ -1,32 +1,20 @@
-<mat-card class="product-card">
-  <mat-card-header>
-    <mat-card-title>{{ product.name }}</mat-card-title>
-    <mat-card-subtitle>
-      <span class="discount" *ngIf="product.discount">{{ product.discount }}% OFF</span>
-    </mat-card-subtitle>
-  </mat-card-header>
-
+<mat-card class="product-card cursor-pointer" [routerLink]="['/product-details', product._id]">
   <div class="image-wrapper">
-    <img mat-card-image [src]="product.image" alt="{{ product.name }}" />
+    <img [src]="product.images[0] || 'assets/no-image.png'" alt="product" />
   </div>
 
   <mat-card-content>
+    <h3>{{ product.description }}</h3>
     <div class="price-container">
-      <span class="current-price">${{ product.price }}</span>
-      <span class="old-price" *ngIf="product.discount">${{ calculateOriginalPrice(product.price, product.discount) }}</span>
+      <span class="current-price">Rs.{{ product.unitprice }}</span>
     </div>
-
-    <div class="rating-container">
-      <mat-icon *ngFor="let star of [1,2,3,4,5]" color="warn">
-        {{ star <= product.rating ? 'star' : 'star_border' }}
-      </mat-icon>
-      <span class="rating-value">{{ product.rating.toFixed(1) }}</span>
-    </div>
+    <p class="stock" [ngClass]="{'out': product.qty === 0}">
+      {{ product.qty > 0 ? 'In Stock' : 'Out of Stock' }}
+    </p>
   </mat-card-content>
 
   <mat-card-actions>
-    <button mat-raised-button color="primary" class="add-to-cart-btn">
-      <mat-icon>shopping_cart</mat-icon>
+    <button mat-flat-button color="primary" [disabled]="product.qty === 0" (click)="addToCart(product); $event.stopPropagation()">
       Add to Cart
     </button>
   </mat-card-actions>

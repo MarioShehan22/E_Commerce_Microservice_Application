@@ -6,30 +6,31 @@ import {catchError, tap, throwError} from "rxjs";
 
 export const httpManagerInterceptor: HttpInterceptorFn = (req, next) => {
 
-  let cookieManagerService = inject(CookieManagerService);
-  let loadingStatusService = inject(LoadingStatusService);
+  const cookieManagerService = inject(CookieManagerService);
+  const loadingStatusService = inject(LoadingStatusService);
 
   loadingStatusService.loadingState.next(true);
 
   if (cookieManagerService.isTokenExists()) {
     const token = cookieManagerService.getToken();
-    console.log(token);
-    console.log("interceptor")
+
     req = req.clone({
-      headers: req.headers.set('Authorization', token),
+      headers: req.headers.set(
+        'Authorization',
+        `Bearer ${token}`
+      ),
     });
   }
 
   return next(req).pipe(
     tap(event => {
-      if (event instanceof HttpResponse && event.status>=200){
+      if (event instanceof HttpResponse && event.status >= 200) {
         loadingStatusService.loadingState.next(false);
       }
     }),
     catchError((error: HttpErrorResponse) => {
       loadingStatusService.loadingState.next(false);
       console.log(error);
-      // error manage
       return throwError(() => error.error);
     }),
   );

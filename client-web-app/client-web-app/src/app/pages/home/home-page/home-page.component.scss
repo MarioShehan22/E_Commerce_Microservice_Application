@@ -1,6 +1,193 @@
-.products-grid {
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'DM Sans', sans-serif; background: #fafaf8; color: #1a1a18; }
+
+section { margin: 64px 0; padding: 0 32px; }
+
+h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-weight: 400;
+  text-align: center;
+  margin-bottom: 40px;
+  letter-spacing: -0.02em;
+  color: #1a1a18;
+  position: relative;
+}
+h2::after {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 2px;
+  background: #c8a96e;
+  margin: 12px auto 0;
+}
+
+/* HERO SLIDER */
+.hero-placeholder {
+  height: 480px;
+  background: linear-gradient(135deg, #1a1a18 0%, #2d2d2a 50%, #1a1a18 100%);
+  border-radius: 16px;
+  margin: 0 32px;
   display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
+  align-items: center;
   justify-content: center;
+  color: #c8a96e;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  letter-spacing: 0.1em;
+}
+
+/* CATEGORY SECTION */
+.category-section { background: transparent; }
+.categories {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.category-card {
+  background: #fff;
+  border: 1px solid #e8e6e0;
+  padding: 18px 48px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #1a1a18;
+  transition: all 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+.category-card::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 0; height: 2px;
+  background: #c8a96e;
+  transition: width 0.3s ease;
+}
+.category-card:hover {
+  background: #1a1a18;
+  color: #fafaf8;
+  border-color: #1a1a18;
+  transform: translateY(-2px);
+}
+.category-card:hover::before { width: 100%; }
+
+/* FEATURED / LATEST SECTIONS */
+.featured-section, .latest-section {
+  background: #f3f2ee;
+  padding: 64px 32px;
+  margin: 0;
+}
+.latest-section { background: #fff; }
+
+.loading-text {
+  text-align: center;
+  color: #888;
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+  font-style: italic;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* PRODUCT CARD — demo card since app-product-view-card is a component */
+.product-card-demo {
+  background: #fff;
+  border: 1px solid #e8e6e0;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.product-card-demo:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(26,26,24,0.1);
+  border-color: #c8a96e;
+}
+.product-img {
+  height: 240px;
+  background: #e8e6e0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #aaa;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+}
+.product-info { padding: 16px; }
+.product-name { font-weight: 500; font-size: 0.9rem; margin-bottom: 6px; }
+.product-price { color: #c8a96e; font-size: 0.85rem; font-weight: 400; }
+
+/* PROMO BANNER */
+.promo-banner {
+  margin: 0;
+  padding: 80px 32px;
+  background: #1a1a18;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.promo-banner::before {
+  content: '';
+  position: absolute;
+  top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  background: radial-gradient(ellipse at center, rgba(200,169,110,0.08) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.banner-content { position: relative; z-index: 1; }
+.banner-content h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  font-weight: 400;
+  color: #fafaf8;
+  margin-bottom: 12px;
+  letter-spacing: -0.02em;
+}
+.banner-content h2::after { background: #c8a96e; }
+.banner-content p {
+  color: #a8a69e;
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+  margin-bottom: 32px;
+}
+.banner-content button {
+  padding: 14px 40px;
+  background: transparent;
+  color: #fafaf8;
+  border: 1px solid #c8a96e;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+}
+.banner-content button:hover {
+  background: #c8a96e;
+  color: #1a1a18;
+}
+
+/* SLIDER IMAGE FIX */
+.carousel-inner img {
+  height: 480px;
+  object-fit: cover;
+  border-radius: 16px;
 }

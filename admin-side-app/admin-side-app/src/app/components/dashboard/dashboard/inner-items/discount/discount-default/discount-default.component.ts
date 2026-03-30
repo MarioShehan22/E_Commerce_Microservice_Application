@@ -34,7 +34,7 @@ export class DiscountDefaultComponent {
 
 
   private loadData() {
-    this.discountsService.loadData(this.page, this.size).subscribe(response => {
+    this.discountsService.loadDiscounts(this.page, this.size).subscribe(response => {
       console.log(response);
       this.dataArray = response?.dataList;
       this.count = response?.count;

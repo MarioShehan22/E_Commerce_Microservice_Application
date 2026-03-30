@@ -1,37 +1,49 @@
 <div class="main-outer">
-  <h3 class="header-text">Cart data</h3>
+  <h3 class="header-text">Cart Data</h3>
   <hr>
 
   <div class="customers-data-wrapper">
-    <table class="table table-hover">
-      <thead>
-      <tr>
-        <th>#id</th>
-        <th>date</th>
-        <th>Qty</th>
-        <th>product</th>
-      </tr>
-      </thead>
-      <tbody>
-      <tr *ngFor="let temp of dataArray">
-        <td>{{temp?._id}}</td>
-        <td>{{temp?.date | date:'EEEE, MMMM d, y'}}</td>
-        <td>{{temp?.qty}}</td>
-        <td>
-          <button mat-raised-button (click)="showProduct(temp?._id)">Show Product</button>
-        </td>
-      </tr>
-      </tbody>
-    </table>
 
-    <mat-paginator [length]="count"
-                   [pageIndex]="page"
-                   [pageSize]="size"
-                   [pageSizeOptions]="[1, 10, 25, 100]"
-                   (page)="getServerData($event)"
-                   aria-label="Select page">
+    <!-- ✅ Fix: wrap table in overflow container -->
+    <div class="table-wrapper">
+      <table class="table table-hover">
+        <thead>
+        <tr>
+          <th>#ID</th>
+          <th>Date</th>
+          <th>Qty</th>
+          <th>User</th>
+          <th>Product</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr *ngFor="let temp of dataArray">
+          <td>{{ temp?._id }}</td>
+          <td>{{ temp?.date | date:'MMM d, y' }}</td>
+          <td>{{ temp?.qty }}</td>
+          <td>{{ temp?.user }}</td>
+          <td>
+            <button mat-raised-button color="primary"
+                    (click)="showProduct(temp?.product)">
+              Show Product
+            </button>
+          </td>
+        </tr>
+        <tr *ngIf="dataArray.length === 0">
+          <td colspan="5" class="text-center">No cart items found</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <mat-paginator
+      [length]="count"
+      [pageIndex]="page"
+      [pageSize]="size"
+      [pageSizeOptions]="[1, 10, 25, 100]"
+      (page)="getServerData($event)"
+      aria-label="Select page">
     </mat-paginator>
 
   </div>
-
 </div>

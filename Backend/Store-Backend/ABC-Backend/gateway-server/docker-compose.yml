@@ -1,0 +1,34 @@
+services:
+  jaeger:
+    image: jaegertracing/all-in-one:latest
+    container_name: jaeger
+    environment:
+      - COLLECTOR_OTLP_ENABLED=true
+    ports:
+      - "16686:16686"
+      - "4318:4318"
+      - "4317:4317"
+    restart: always
+
+  eureka:
+    image: eclipse-temurin:17-jre
+    container_name: eureka
+    working_dir: /app
+    volumes:
+      - ./eureka-server.jar:/app/app.jar
+    command: ["java", "-jar", "app.jar"]
+    ports:
+      - "8761:8761"
+
+  gateway:
+    image: eclipse-temurin:17-jre
+    container_name: gateway
+    working_dir: /app
+    volumes:
+      - ./gateway-server.jar:/app/app.jar
+    command: ["java", "-jar", "app.jar"]
+    ports:
+      - "9090:9090"
+    depends_on:
+      - eureka
+      - jaeger

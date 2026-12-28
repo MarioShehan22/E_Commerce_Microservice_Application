@@ -5,91 +5,11 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="1684cc0a-2c40-496d-9b5a-3a56c516634c" name="Changes" comment="after configured keycloak">
-      <change afterPath="$PROJECT_DIR$/order-service-api/src/main/java/com/shehan/orderserviceapi/config/SecurityConfig.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/product-service-api/middleware/auth.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/product-service-api/middleware/keycloak.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/utility-service-api/middleware/auth.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/utility-service-api/middleware/keycloak.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../../../admin-side-app/admin-side-app/proxy.conf.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../../../client-web-app/client-web-app/proxy.conf.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../../../client-web-app/client-web-app/src/app/modules/models/CartItem.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../../../client-web-app/client-web-app/src/app/modules/models/product.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../../../client-web-app/client-web-app/src/app/modules/utility/services/cookie/cookie-manager.service.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../../../client-web-app/client-web-app/src/app/modules/utility/services/loading/loading-status.service.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../../../client-web-app/client-web-app/src/environments/environment.development.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../../../client-web-app/client-web-app/src/environments/environment.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/gateway-server/docker-compose.yml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/order-service-api/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/order-service-api/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/order-service-api/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/order-service-api/src/main/resources/application.properties" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/product-service-api/controller/ProductController.js" beforeDir="false" afterPath="$PROJECT_DIR$/product-service-api/controller/ProductController.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/product-service-api/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/product-service-api/package-lock.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/product-service-api/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/product-service-api/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/product-service-api/routes/DiscountRoute.js" beforeDir="false" afterPath="$PROJECT_DIR$/product-service-api/routes/DiscountRoute.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/product-service-api/routes/ProductRoute.js" beforeDir="false" afterPath="$PROJECT_DIR$/product-service-api/routes/ProductRoute.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/product-service-api/routes/ProductcategoryRoute.js" beforeDir="false" afterPath="$PROJECT_DIR$/product-service-api/routes/ProductcategoryRoute.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/user-service-api/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/user-service-api/src/main/resources/application.properties" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/utility-service-api/controller/CartController.js" beforeDir="false" afterPath="$PROJECT_DIR$/utility-service-api/controller/CartController.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/utility-service-api/model/cartSchema.js" beforeDir="false" afterPath="$PROJECT_DIR$/utility-service-api/model/cartSchema.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/utility-service-api/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/utility-service-api/package-lock.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/utility-service-api/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/utility-service-api/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/utility-service-api/routes/ReviewRoute.js" beforeDir="false" afterPath="$PROJECT_DIR$/utility-service-api/routes/ReviewRoute.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/utility-service-api/routes/cartRoute.js" beforeDir="false" afterPath="$PROJECT_DIR$/utility-service-api/routes/cartRoute.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../../admin-side-app/admin-side-app/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/../../../admin-side-app/admin-side-app/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../../admin-side-app/admin-side-app/src/app/app.routes.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../../../admin-side-app/admin-side-app/src/app/app.routes.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../../admin-side-app/admin-side-app/src/app/components/dashboard/dashboard/dashboard.component.html" beforeDir="false" afterPath="$PROJECT_DIR$/../../../admin-side-app/admin-side-app/src/app/components/dashboard/dashboard/dashboard.component.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../../admin-side-app/admin-side-app/src/app/components/dashboard/dashboard/dashboard.component.scss" beforeDir="false" afterPath="$PROJECT_DIR$/../../../admin-side-app/admin-side-app/src/app/components/dashboard/dashboard/dashboard.component.scss" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../../admin-side-app/admin-side-app/src/app/components/dashboard/dashboard/dashboard.component.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../../../admin-side-app/admin-side-app/src/app/components/dashboard/dashboard/dashboard.component.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../../admin-side-app/admin-side-app/src/app/components/dashboard/dashboard/inner-items/cart/cart-default/cart-default.component.html" beforeDir="false" afterPath="$PROJECT_DIR$/../../../admin-side-app/admin-side-app/src/app/components/dashboard/dashboard/inner-items/cart/cart-default/cart-default.component.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../../admin-side-app/admin-side-app/src/app/components/dashboard/dashboard/inner-items/cart/cart-default/cart-default.component.scss" beforeDir="false" afterPath="$PROJECT_DIR$/../../../admin-side-app/admin-side-app/src/app/components/dashboard/dashboard/inner-items/cart/cart-default/cart-default.component.scss" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../../admin-side-app/admin-side-app/src/app/components/dashboard/dashboard/inner-items/customer/customer-default/customer-default.component.html" beforeDir="false" afterPath="$PROJECT_DIR$/../../../admin-side-app/admin-side-app/src/app/components/dashboard/dashboard/inner-items/customer/customer-default/customer-default.component.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../../admin-side-app/admin-side-app/src/app/components/dashboard/dashboard/inner-items/customer/customer-default/customer-default.component.scss" beforeDir="false" afterPath="$PROJECT_DIR$/../../../admin-side-app/admin-side-app/src/app/components/dashboard/dashboard/inner-items/customer/customer-default/customer-default.component.scss" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../../admin-side-app/admin-side-app/src/app/components/dashboard/dashboard/inner-items/customer/customer-default/customer-default.component.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../../../admin-side-app/admin-side-app/src/app/components/dashboard/dashboard/inner-items/customer/customer-default/customer-default.component.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../../admin-side-app/admin-side-app/src/app/components/dashboard/dashboard/inner-items/discount/discount-default/discount-default.component.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../../../admin-side-app/admin-side-app/src/app/components/dashboard/dashboard/inner-items/discount/discount-default/discount-default.component.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../../admin-side-app/admin-side-app/src/app/components/dashboard/dashboard/inner-items/product/product-default/product-default.component.html" beforeDir="false" afterPath="$PROJECT_DIR$/../../../admin-side-app/admin-side-app/src/app/components/dashboard/dashboard/inner-items/product/product-default/product-default.component.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../../admin-side-app/admin-side-app/src/app/components/dashboard/dashboard/inner-items/product/product-default/product-default.component.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../../../admin-side-app/admin-side-app/src/app/components/dashboard/dashboard/inner-items/product/product-default/product-default.component.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../../admin-side-app/admin-side-app/src/app/components/interceptors/http-manager.interceptor.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../../../admin-side-app/admin-side-app/src/app/components/interceptors/http-manager.interceptor.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../../admin-side-app/admin-side-app/src/app/components/services/cart.service.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../../../admin-side-app/admin-side-app/src/app/components/services/cart.service.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../../admin-side-app/admin-side-app/src/app/components/services/category-service.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../../../admin-side-app/admin-side-app/src/app/components/services/category-service.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../../admin-side-app/admin-side-app/src/app/components/services/cookie-manager.service.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../../../admin-side-app/admin-side-app/src/app/components/services/cookie-manager.service.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../../admin-side-app/admin-side-app/src/app/components/services/customers.service.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../../../admin-side-app/admin-side-app/src/app/components/services/customers.service.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../../admin-side-app/admin-side-app/src/app/components/services/discounts.service.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../../../admin-side-app/admin-side-app/src/app/components/services/discounts.service.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../../admin-side-app/admin-side-app/src/app/components/services/product.service.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../../../admin-side-app/admin-side-app/src/app/components/services/product.service.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../../admin-side-app/admin-side-app/src/app/components/services/reviews.service.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../../../admin-side-app/admin-side-app/src/app/components/services/reviews.service.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../../admin-side-app/admin-side-app/src/app/components/services/user-service.service.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../../../admin-side-app/admin-side-app/src/app/components/services/user-service.service.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/gateway-server/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/gateway-server/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/gateway-server/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/gateway-server/src/main/resources/application.properties" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../../../admin-side-app/admin-side-app/src/app/components/share/dashboard-nav/dashboard-nav.component.html" beforeDir="false" afterPath="$PROJECT_DIR$/../../../admin-side-app/admin-side-app/src/app/components/share/dashboard-nav/dashboard-nav.component.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../../admin-side-app/admin-side-app/src/app/components/share/dashboard-nav/dashboard-nav.component.scss" beforeDir="false" afterPath="$PROJECT_DIR$/../../../admin-side-app/admin-side-app/src/app/components/share/dashboard-nav/dashboard-nav.component.scss" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../../admin-side-app/admin-side-app/src/app/components/share/dashboard-nav/dashboard-nav.component.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../../../admin-side-app/admin-side-app/src/app/components/share/dashboard-nav/dashboard-nav.component.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../../admin-side-app/admin-side-app/src/environments/environment.development.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../../../admin-side-app/admin-side-app/src/environments/environment.development.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../../client-web-app/client-web-app/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/../../../client-web-app/client-web-app/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../../client-web-app/client-web-app/src/app/app.routes.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../../../client-web-app/client-web-app/src/app/app.routes.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../../client-web-app/client-web-app/src/app/core/main-footer/main-footer.component.html" beforeDir="false" afterPath="$PROJECT_DIR$/../../../client-web-app/client-web-app/src/app/core/main-footer/main-footer.component.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../../client-web-app/client-web-app/src/app/core/main-footer/main-footer.component.scss" beforeDir="false" afterPath="$PROJECT_DIR$/../../../client-web-app/client-web-app/src/app/core/main-footer/main-footer.component.scss" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../../client-web-app/client-web-app/src/app/core/main-header/main-header.component.html" beforeDir="false" afterPath="$PROJECT_DIR$/../../../client-web-app/client-web-app/src/app/core/main-header/main-header.component.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../../client-web-app/client-web-app/src/app/core/main-header/main-header.component.scss" beforeDir="false" afterPath="$PROJECT_DIR$/../../../client-web-app/client-web-app/src/app/core/main-header/main-header.component.scss" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../../client-web-app/client-web-app/src/app/core/main-header/main-header.component.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../../../client-web-app/client-web-app/src/app/core/main-header/main-header.component.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../../client-web-app/client-web-app/src/app/modules/utility/interceptor/http-manager.interceptor.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../../../client-web-app/client-web-app/src/app/modules/utility/interceptor/http-manager.interceptor.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../../client-web-app/client-web-app/src/app/modules/utility/services/auth/auth.service.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../../../client-web-app/client-web-app/src/app/modules/utility/services/auth/auth.service.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../../client-web-app/client-web-app/src/app/modules/utility/services/cookies/cookie-manager.service.spec.ts" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../../client-web-app/client-web-app/src/app/modules/utility/services/cookies/cookie-manager.service.ts" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../../client-web-app/client-web-app/src/app/modules/utility/services/guards/auth.guard.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../../../client-web-app/client-web-app/src/app/modules/utility/services/guards/auth.guard.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../../client-web-app/client-web-app/src/app/modules/utility/services/products/products.service.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../../../client-web-app/client-web-app/src/app/modules/utility/services/products/products.service.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../../client-web-app/client-web-app/src/app/pages/home/home-page/home-page.component.html" beforeDir="false" afterPath="$PROJECT_DIR$/../../../client-web-app/client-web-app/src/app/pages/home/home-page/home-page.component.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../../client-web-app/client-web-app/src/app/pages/home/home-page/home-page.component.scss" beforeDir="false" afterPath="$PROJECT_DIR$/../../../client-web-app/client-web-app/src/app/pages/home/home-page/home-page.component.scss" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../../client-web-app/client-web-app/src/app/pages/home/home-page/home-page.component.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../../../client-web-app/client-web-app/src/app/pages/home/home-page/home-page.component.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../../client-web-app/client-web-app/src/app/pages/orders/orders-page/orders-page.component.html" beforeDir="false" afterPath="$PROJECT_DIR$/../../../client-web-app/client-web-app/src/app/pages/orders/orders-page/orders-page.component.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../../client-web-app/client-web-app/src/app/pages/orders/orders-page/orders-page.component.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../../../client-web-app/client-web-app/src/app/pages/orders/orders-page/orders-page.component.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../../client-web-app/client-web-app/src/app/pages/product/product-page/product-page.component.html" beforeDir="false" afterPath="$PROJECT_DIR$/../../../client-web-app/client-web-app/src/app/pages/product/product-page/product-page.component.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../../client-web-app/client-web-app/src/app/pages/product/product-page/product-page.component.scss" beforeDir="false" afterPath="$PROJECT_DIR$/../../../client-web-app/client-web-app/src/app/pages/product/product-page/product-page.component.scss" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../../client-web-app/client-web-app/src/app/pages/product/product-page/product-page.component.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../../../client-web-app/client-web-app/src/app/pages/product/product-page/product-page.component.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../../client-web-app/client-web-app/src/app/pages/product/product-view-page/product-view-page.component.html" beforeDir="false" afterPath="$PROJECT_DIR$/../../../client-web-app/client-web-app/src/app/pages/product/product-view-page/product-view-page.component.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../../client-web-app/client-web-app/src/app/pages/product/product-view-page/product-view-page.component.scss" beforeDir="false" afterPath="$PROJECT_DIR$/../../../client-web-app/client-web-app/src/app/pages/product/product-view-page/product-view-page.component.scss" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../../client-web-app/client-web-app/src/app/pages/product/product-view-page/product-view-page.component.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../../../client-web-app/client-web-app/src/app/pages/product/product-view-page/product-view-page.component.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../../client-web-app/client-web-app/src/app/pages/security/login-page/login-page.component.html" beforeDir="false" afterPath="$PROJECT_DIR$/../../../client-web-app/client-web-app/src/app/pages/security/login-page/login-page.component.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../../client-web-app/client-web-app/src/app/pages/security/login-page/login-page.component.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../../../client-web-app/client-web-app/src/app/pages/security/login-page/login-page.component.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../../client-web-app/client-web-app/src/app/pages/security/signup-page/signup-page.component.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../../../client-web-app/client-web-app/src/app/pages/security/signup-page/signup-page.component.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../../client-web-app/client-web-app/src/app/share/cards/product-view-card/product-view-card.component.html" beforeDir="false" afterPath="$PROJECT_DIR$/../../../client-web-app/client-web-app/src/app/share/cards/product-view-card/product-view-card.component.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../../client-web-app/client-web-app/src/app/share/cards/product-view-card/product-view-card.component.scss" beforeDir="false" afterPath="$PROJECT_DIR$/../../../client-web-app/client-web-app/src/app/share/cards/product-view-card/product-view-card.component.scss" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../../client-web-app/client-web-app/src/app/share/cards/product-view-card/product-view-card.component.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../../../client-web-app/client-web-app/src/app/share/cards/product-view-card/product-view-card.component.ts" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -136,6 +56,8 @@
   &quot;keyToString&quot;: {
     &quot;Maven. [-v].executor&quot;: &quot;Run&quot;,
     &quot;Maven. [org.apache.maven.plugins:maven-archetype-plugin:RELEASE:generate].executor&quot;: &quot;Run&quot;,
+    &quot;Maven.gateway-server [clean].executor&quot;: &quot;Run&quot;,
+    &quot;Maven.gateway-server [verify].executor&quot;: &quot;Run&quot;,
     &quot;Maven.order-service-api [clean].executor&quot;: &quot;Run&quot;,
     &quot;Maven.order-service-api [verify].executor&quot;: &quot;Run&quot;,
     &quot;Maven.user-service-api [clean].executor&quot;: &quot;Run&quot;,
@@ -186,6 +108,7 @@
       <recent name="D:\Project\E-Com Microservice\Backend\Store-Backend\ABC-Backend\product-service-api" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="D:\Project\E-Com Microservice\Backend\Store-Backend\ABC-Backend\gateway-server" />
       <recent name="D:\Project\E-Com Microservice\Backend\Store-Backend\ABC-Backend\order-service-api" />
     </key>
     <key name="CopyClassDialog.RECENTS_KEY">
@@ -207,7 +130,7 @@
       </set>
     </option>
   </component>
-  <component name="RunManager" selected="Spring Boot.OrderServiceApiApplication">
+  <component name="RunManager" selected="Spring Boot.GatewayServerApplication">
     <configuration name="EurekaServerApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" temporary="true" nameIsGenerated="true">
       <option name="FRAME_DEACTIVATION_UPDATE_POLICY" value="UpdateClassesAndResources" />
       <module name="eureka-server" />
@@ -260,8 +183,8 @@
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="Spring Boot.OrderServiceApiApplication" />
         <item itemvalue="Spring Boot.GatewayServerApplication" />
+        <item itemvalue="Spring Boot.OrderServiceApiApplication" />
         <item itemvalue="Spring Boot.EurekaServerApplication" />
       </list>
     </recent_temporary>
@@ -297,7 +220,10 @@
       <workItem from="1774851890602" duration="2952000" />
       <workItem from="1774875434476" duration="2651000" />
       <workItem from="1774884902669" duration="606000" />
-      <workItem from="1774891997337" duration="1590000" />
+      <workItem from="1774891997337" duration="2195000" />
+      <workItem from="1775068858495" duration="971000" />
+      <workItem from="1775070065147" duration="3906000" />
+      <workItem from="1775288745332" duration="73000" />
     </task>
     <task id="LOCAL-00001" summary="after configured keycloak">
       <option name="closed" value="true" />
